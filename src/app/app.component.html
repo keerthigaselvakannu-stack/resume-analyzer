@@ -1,0 +1,29 @@
+<h2>Resume Analyzer</h2>
+
+<input type="file" (change)="onFileSelected($event)" />
+<button (click)="upload()">Upload</button>
+
+<div *ngIf="result">
+
+  <h3>Skills:</h3>
+  <ul>
+    <li *ngFor="let skill of result.skills">
+      {{ skill }}
+    </li>
+  </ul>
+
+  <h3>Score:</h3>
+  <p>{{ result.score }}</p>
+
+  <h3>Role:</h3>
+  <p>{{ result.role }}</p>
+
+  <!-- 🔥 ADD THIS -->
+  <h3>Missing Skills:</h3>
+  <ul>
+    <li *ngFor="let skill of result.missingSkills">
+      {{ skill }}
+    </li>
+  </ul>
+
+</div>
